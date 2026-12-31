@@ -1,31 +1,74 @@
-// "Find my move" on the homepage. Positions and answers come from data/chess-game.js.
-// To change the rounds, edit ROUNDS: `ply` is the half-move to guess (51 is 26. Qf7).
+// "Find my move" on the homepage. Every position is from one of Andy's own games.
+// To add a round, give the position before the move (`fen`) and the move itself (`from`, `to`).
+// Andy's side is the side to move, and the board turns so that side is at the bottom.
+// Rounds can't be a castling, en passant or promotion move.
 (() => {
   const board = document.getElementById("puzzle-board");
   const status = document.getElementById("puzzle-status");
   const title = document.getElementById("puzzle-title");
   const text = document.getElementById("puzzle-text");
   const button = document.getElementById("puzzle-button");
-  const positions = window.featuredGame && window.featuredGame.positions;
-  if (!board || !positions) return;
+  if (!board) return;
 
   const ROUNDS = [
     {
-      ply: 51,
+      fen: "4r2k/4n1p1/7r/7p/5R2/1Q6/PPP2PPP/2K5 w - - 3 26",
+      from: "b3",
+      to: "f7", // 26. Qf7
       ask: "White to play. Find my move.",
       hint: "One square attacks the rook and the knight together.",
       solved: "Queen to f7. You found it.",
       note: "That was the last move of the game.",
     },
     {
-      ply: 15,
-      ask: "Same game, earlier on. Find my move.",
+      fen: "8/7p/6pk/5p2/3p3K/Q2P2P1/7P/5q2 b - - 4 38",
+      from: "g6",
+      to: "g5", // 38... g5#
+      ask: "Now I’m Black. Find my move.",
+      hint: "The king on h4 has nowhere left to go.",
+      solved: "Pawn to g5. Checkmate.",
+      note: "The smallest piece finished it.",
+    },
+    {
+      fen: "1r6/1bq2rk1/1n2p1pp/3pP1N1/2pP4/1pP1P2Q/1P4PP/RB4K1 w - - 0 25",
+      from: "g5",
+      to: "e6", // 25. Nxe6+
+      ask: "White to play. Find my move.",
+      hint: "A knight can check the king and hit the queen.",
+      solved: "Knight takes e6, check.",
+      note: "The king has to move, so the queen falls.",
+    },
+    {
+      fen: "5rk1/p2bppbp/1rNp2p1/q2P3P/2p5/2P1BP2/PP1Q2P1/1K1R3R b - - 2 19",
+      from: "d7",
+      to: "f5", // 19... Bf5+
+      ask: "Black again. Find my move.",
+      hint: "The king on b1 can be checked along a diagonal.",
+      solved: "Bishop to f5, check.",
+      note: "White resigned here.",
+    },
+    {
+      fen: "4q1k1/7p/5PpP/3p4/P1r5/4P2R/3K4/5R2 w - - 0 36",
+      from: "f6",
+      to: "f7", // 36. f7+
+      ask: "White to play. Find my move.",
+      hint: "A pawn can attack two pieces at once.",
+      solved: "Pawn to f7, check.",
+      note: "It hits the king and the queen together.",
+    },
+    {
+      fen: "r1bqkbnr/p4ppp/2p5/1N6/3p1p2/8/PPP2PPP/R2QKBNR w KQkq - 0 8",
+      from: "d1",
+      to: "d4", // 8. Qxd4
+      ask: "First game again. Find my move.",
       hint: "The knight on b5 is under attack. Leave it there.",
       solved: "Queen takes d4. Yes, really.",
       note: "The knight on b5 can be taken now.",
     },
     {
-      ply: 19,
+      fen: "r2qkbnr/p2b1ppp/8/1B6/3Q1p2/8/PPP2PPP/R3K1NR w KQkq - 1 10",
+      from: "d4",
+      to: "e4", // 10. Qe4+
       ask: "Two moves later. Find my move.",
       hint: "It’s check, and it hits something in the corner too.",
       solved: "Queen to e4, check.",
@@ -50,7 +93,7 @@
   };
 
   function readFen(fen) {
-    const [rows, , castling] = fen.split(" ");
+    const [rows, turn, castling] = fen.split(" ");
     const pieces = {};
     rows.split("/").forEach((row, r) => {
       let x = 0;
@@ -59,7 +102,7 @@
         else pieces[FILES[x++] + (8 - r)] = c;
       }
     });
-    return { pieces, castling };
+    return { pieces, castling, white: turn === "w" };
   }
 
   // Squares a piece reaches, ignoring checks. With `attacks`, pawns count only their captures.
@@ -122,16 +165,16 @@
   const squares = {};
 
   for (let rank = 8; rank >= 1; rank--) {
-    for (let x = 0; x < 8; x++) {
-      const id = FILES[x] + rank;
+    for (const file of FILES) {
+      const id = file + rank;
       const el = document.createElement("button");
       el.type = "button";
       el.dataset.square = id;
       el.addEventListener("click", () => pick(id));
       squares[id] = el;
-      board.append(el);
     }
   }
+  const mine = (piece) => Boolean(piece) && isWhite(piece) === state.white;
 
   function say(heading, line) {
     title.textContent = heading;
@@ -144,7 +187,7 @@
       const marked = id === selected || (solved && (id === answer.from || id === answer.to));
       const target = targets.includes(id);
       el.className = ["square", (FILES.indexOf(id[0]) + Number(id[1])) % 2 && "dark", marked && "marked",
-        target && "target", target && piece && "taken", badge && badge.at === id && badge.kind, piece && isWhite(piece) && !solved && "own"].filter(Boolean).join(" ");
+        target && "target", target && piece && "taken", badge && badge.at === id && badge.kind, mine(piece) && !solved && "own"].filter(Boolean).join(" ");
       el.tabIndex = id === focus ? 0 : -1;
       el.setAttribute("aria-label", id + (piece ? `, ${isWhite(piece) ? "white" : "black"} ${NAMES[piece.toLowerCase()]}` : ", empty") +
         (id === selected ? ", selected" : target ? ", possible move" : ""));
@@ -164,15 +207,15 @@
 
   function start(index) {
     round = index;
-    const { ply, ask } = ROUNDS[round];
-    state = readFen(positions[ply - 1].fen);
-    answer = positions[ply];
+    answer = ROUNDS[round];
+    state = readFen(answer.fen);
+    board.append(...(state.white ? Object.values(squares) : Object.values(squares).reverse()));
     selected = null;
     targets = [];
     solved = false;
     badge = null;
     focus = focus || answer.from;
-    say(ask, HOW);
+    say(answer.ask, HOW);
     draw();
   }
 
@@ -208,12 +251,12 @@
     busy = true;
     selected = null;
     targets = [];
-    await glide(from, to, right ? readFen(answer.fen) : moved);
+    await glide(from, to, moved);
     badge = { at: to, kind: right ? "right" : "wrong" };
     if (right) {
       solved = true;
       document.dispatchEvent(new Event("puzzle-solved"));
-      say(ROUNDS[round].solved, ROUNDS[round].note);
+      say(answer.solved, answer.note);
       draw();
     } else {
       say("Not that one.", "Try again, or take a hint.");
@@ -230,7 +273,7 @@
     focus = id;
     if (solved) return draw();
     const piece = state.pieces[id];
-    if (piece && isWhite(piece)) {
+    if (mine(piece)) {
       if (id === selected) { selected = null; targets = []; }
       else select(id);
     } else if (selected && targets.includes(id)) {
@@ -246,14 +289,15 @@
     if (busy) return;
     if (solved) return start((round + 1) % ROUNDS.length);
     select(answer.from);
-    say(`Look at the ${NAMES[state.pieces[answer.from].toLowerCase()]}.`, ROUNDS[round].hint);
+    say(`Look at the ${NAMES[state.pieces[answer.from].toLowerCase()]}.`, answer.hint);
     draw();
   });
 
   board.addEventListener("keydown", (event) => {
     const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
-    const to = by && step(focus, ...by);
     if (!by) return;
+    const side = state.white ? 1 : -1;
+    const to = step(focus, by[0] * side, by[1] * side);
     event.preventDefault();
     if (!to) return;
     focus = to;
