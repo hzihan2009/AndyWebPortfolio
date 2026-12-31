@@ -1,5 +1,6 @@
 // "Find my move" on the homepage. Every position is from one of Andy's own games.
 // To add a round, give the position before the move (`fen`) and the move itself (`from`, `to`).
+// `game` and `ply` say where the "See the game" button opens that game from data/games.js.
 // Andy's side is the side to move, and the board turns so that side is at the bottom.
 // Rounds can't be a castling, en passant or promotion move.
 (() => {
@@ -8,6 +9,7 @@
   const title = document.getElementById("puzzle-title");
   const text = document.getElementById("puzzle-text");
   const button = document.getElementById("puzzle-button");
+  const seeGame = document.getElementById("puzzle-game");
   if (!board) return;
 
   const ROUNDS = [
@@ -15,6 +17,8 @@
       fen: "4r2k/4n1p1/7r/7p/5R2/1Q6/PPP2PPP/2K5 w - - 3 26",
       from: "b3",
       to: "f7", // 26. Qf7
+      game: "mayorga-2026",
+      ply: 51,
       ask: "White to play. Find my move.",
       hint: "One square attacks the rook and the knight together.",
       solved: "Queen to f7. You found it.",
@@ -24,6 +28,8 @@
       fen: "8/7p/6pk/5p2/3p3K/Q2P2P1/7P/5q2 b - - 4 38",
       from: "g6",
       to: "g5", // 38... g5#
+      game: "byl-2025",
+      ply: 76,
       ask: "Now I’m Black. Find my move.",
       hint: "The king on h4 has nowhere left to go.",
       solved: "Pawn to g5. Checkmate.",
@@ -33,6 +39,8 @@
       fen: "1r6/1bq2rk1/1n2p1pp/3pP1N1/2pP4/1pP1P2Q/1P4PP/RB4K1 w - - 0 25",
       from: "g5",
       to: "e6", // 25. Nxe6+
+      game: "russell-2025",
+      ply: 49,
       ask: "White to play. Find my move.",
       hint: "A knight can check the king and hit the queen.",
       solved: "Knight takes e6, check.",
@@ -42,6 +50,8 @@
       fen: "5rk1/p2bppbp/1rNp2p1/q2P3P/2p5/2P1BP2/PP1Q2P1/1K1R3R b - - 2 19",
       from: "d7",
       to: "f5", // 19... Bf5+
+      game: "wu-2025",
+      ply: 38,
       ask: "Black again. Find my move.",
       hint: "The king on b1 can be checked along a diagonal.",
       solved: "Bishop to f5, check.",
@@ -51,6 +61,8 @@
       fen: "4q1k1/7p/5PpP/3p4/P1r5/4P2R/3K4/5R2 w - - 0 36",
       from: "f6",
       to: "f7", // 36. f7+
+      game: "quiroz-2026",
+      ply: 71,
       ask: "White to play. Find my move.",
       hint: "A pawn can attack two pieces at once.",
       solved: "Pawn to f7, check.",
@@ -60,6 +72,8 @@
       fen: "r1bqkbnr/p4ppp/2p5/1N6/3p1p2/8/PPP2PPP/R2QKBNR w KQkq - 0 8",
       from: "d1",
       to: "d4", // 8. Qxd4
+      game: "mayorga-2026",
+      ply: 15,
       ask: "First game again. Find my move.",
       hint: "The knight on b5 is under attack. Leave it there.",
       solved: "Queen takes d4. Yes, really.",
@@ -69,6 +83,8 @@
       fen: "r2qkbnr/p2b1ppp/8/1B6/3Q1p2/8/PPP2PPP/R3K1NR w KQkq - 1 10",
       from: "d4",
       to: "e4", // 10. Qe4+
+      game: "mayorga-2026",
+      ply: 19,
       ask: "Two moves later. Find my move.",
       hint: "It’s check, and it hits something in the corner too.",
       solved: "Queen to e4, check.",
@@ -202,6 +218,7 @@
       }
     }
     status.classList.toggle("solved", solved);
+    seeGame.hidden = !solved;
     button.textContent = !solved ? "Hint" : round < ROUNDS.length - 1 ? "Try another" : "Start again";
   }
 
@@ -292,6 +309,9 @@
     say(`Look at the ${NAMES[state.pieces[answer.from].toLowerCase()]}.`, answer.hint);
     draw();
   });
+
+  seeGame.addEventListener("click", () =>
+    document.dispatchEvent(new CustomEvent("open-game", { detail: { id: answer.game, ply: answer.ply } })));
 
   board.addEventListener("keydown", (event) => {
     const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];

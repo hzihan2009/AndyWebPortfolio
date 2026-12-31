@@ -28,9 +28,11 @@ Then visit http://127.0.0.1:8000/. Keep the terminal open; press Ctrl+C to stop.
 | `css/home.css` | Homepage styling and the colour palette |
 | `css/styles.css` | Styling for the other three pages, using the same palette |
 | `js/name.js` | The knight that hops along the big name on the homepage |
+| `js/files.js` | Homepage file folders: tabs, game lists and game viewer |
 | `js/puzzle.js` | Homepage "find my move" puzzle, with legal-move checking |
 | `js/chess.js` | Standalone chess replay controls and board rendering |
-| `data/chess-game.js` | Recorded game positions and initial move |
+| `data/games.js` | The games in the homepage file folders |
+| `data/chess-game.js` | Recorded game positions for the replay on `chess.html` |
 | `data/featured-game.pgn` | Original supplied PGN with annotations |
 | `images/` | Photos, screenshots, favicon, and matching SVG chess pieces |
 | `fonts/` | Local Gabarito, DM Sans and Lora font files and licenses |

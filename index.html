@@ -31,14 +31,34 @@
             <span class="sr-only">Andy Hong</span>
             <span class="letters" id="name-letters" aria-hidden="true"><span class="word"><i>A</i><i>n</i><i>d</i><i>y</i></span> <span class="word"><i>H</i><i>o</i><i>n</i><i>g</i></span></span>
           </h1>
-          <div class="prompt" id="puzzle-status" role="status">
-            <strong id="puzzle-title">White to play. Find my move.</strong>
-            <span id="puzzle-text">Pick a piece, then a square.</span>
-          </div>
-          <button class="button" id="puzzle-button" type="button" hidden>Hint</button>
         </div>
-        <div class="board" id="puzzle-board" role="group" aria-label="Chess puzzle board. Use the arrow keys to move between squares.">
-          <noscript><p>The puzzle needs JavaScript. You can still <a href="chess.html">see the game here</a>.</p></noscript>
+        <div class="files" id="files">
+          <div class="tabs" role="tablist" aria-label="Chess files">
+            <button type="button" role="tab" id="tab-puzzles" aria-controls="panel-puzzles" aria-selected="true">Puzzles</button>
+            <button type="button" role="tab" id="tab-games" aria-controls="panel-games" aria-selected="false" tabindex="-1">My games</button>
+            <button type="button" role="tab" id="tab-openings" aria-controls="panel-openings" aria-selected="false" tabindex="-1">Openings</button>
+          </div>
+          <div class="folder">
+            <div class="sheet">
+              <div class="panel open" id="panel-puzzles" role="tabpanel" aria-labelledby="tab-puzzles">
+                <div class="puzzle-head">
+                  <div class="prompt" id="puzzle-status" role="status">
+                    <strong id="puzzle-title">White to play. Find my move.</strong>
+                    <span id="puzzle-text">Pick a piece, then a square.</span>
+                  </div>
+                  <div class="puzzle-buttons">
+                    <button class="button" id="puzzle-game" type="button" hidden>See the game</button>
+                    <button class="button" id="puzzle-button" type="button" hidden>Hint</button>
+                  </div>
+                </div>
+                <div class="board" id="puzzle-board" role="group" aria-label="Chess puzzle board. Use the arrow keys to move between squares.">
+                  <noscript><p>The puzzle needs JavaScript. You can still <a href="chess.html">see one of my games here</a>.</p></noscript>
+                </div>
+              </div>
+              <div class="panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" data-filter="Year"></div>
+              <div class="panel" id="panel-openings" role="tabpanel" aria-labelledby="tab-openings" data-filter="Opening"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -148,6 +168,8 @@
     </footer>
 
     <script src="js/name.js"></script>
+    <script src="data/games.js"></script>
+    <script src="js/files.js"></script>
     <script src="js/puzzle.js"></script>
   </body>
 </html>
