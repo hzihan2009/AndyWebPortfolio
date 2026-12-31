@@ -27,6 +27,7 @@ Then visit http://127.0.0.1:8000/. Keep the terminal open; press Ctrl+C to stop.
 | `build.html` | MCC projects and SolveXchange |
 | `css/home.css` | Homepage styling and the colour palette |
 | `css/styles.css` | Styling for the other three pages, using the same palette |
+| `js/name.js` | The knight that hops along the big name on the homepage |
 | `js/puzzle.js` | Homepage "find my move" puzzle, with legal-move checking |
 | `js/chess.js` | Standalone chess replay controls and board rendering |
 | `data/chess-game.js` | Recorded game positions and initial move |

@@ -6,7 +6,7 @@
     <title>Andy Hong</title>
     <meta
       name="description"
-      content="Andy Hong is a Grade 12 student, National Arbiter and developer who builds software for his chess club."
+      content="Andy Hong’s portfolio: a chess puzzle to play, software projects, music and art."
     />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
@@ -16,7 +16,6 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="wrap site-header">
-      <a class="name" href="#top">Andy Hong</a>
       <nav aria-label="Main">
         <a href="#me">Me</a>
         <a href="#work">Things I build</a>
@@ -28,20 +27,15 @@
     <main id="main">
       <section class="wrap hero" aria-labelledby="hello">
         <div class="hero-copy">
-          <h1 id="hello">Hi, I’m Andy.<br />Your move.</h1>
-          <p class="lead">
-            I’m a Grade 12 student, a National Arbiter, and the person who builds
-            software for my chess club. This board is from a real game of mine. I
-            was rated 1859. My opponent was 2111.
-          </p>
+          <h1 class="big-name" id="hello">
+            <span class="sr-only">Andy Hong</span>
+            <span class="letters" id="name-letters" aria-hidden="true"><span class="word"><i>A</i><i>n</i><i>d</i><i>y</i></span> <span class="word"><i>H</i><i>o</i><i>n</i><i>g</i></span></span>
+          </h1>
           <div class="prompt" id="puzzle-status" role="status">
-            <strong id="puzzle-title">White to play. Find my last move.</strong>
-            <span id="puzzle-text">Pick a white piece, then the square it goes to.</span>
+            <strong id="puzzle-title">White to play. Find my move.</strong>
+            <span id="puzzle-text">Pick a piece, then a square.</span>
           </div>
-          <div class="actions">
-            <button class="button" id="puzzle-button" type="button" hidden>Give me a hint</button>
-            <a class="button button-solid" href="#work">Skip to my work</a>
-          </div>
+          <button class="button" id="puzzle-button" type="button" hidden>Hint</button>
         </div>
         <div class="board" id="puzzle-board" role="group" aria-label="Chess puzzle board. Use the arrow keys to move between squares.">
           <noscript><p>The puzzle needs JavaScript. You can still <a href="chess.html">see the game here</a>.</p></noscript>
@@ -153,6 +147,7 @@
     </footer>
 
     <script src="data/chess-game.js"></script>
+    <script src="js/name.js"></script>
     <script src="js/puzzle.js"></script>
   </body>
 </html>

@@ -12,27 +12,27 @@
   const ROUNDS = [
     {
       ply: 51,
-      ask: "White to play. Find my last move.",
+      ask: "White to play. Find my move.",
       hint: "One square attacks the rook and the knight together.",
       solved: "Queen to f7. You found it.",
-      note: "That was move 26, the last one of the game. I won.",
+      note: "That was the last move of the game.",
     },
     {
       ply: 15,
-      ask: "Same game, move 8. What did I play?",
-      hint: "My knight on b5 is under attack. I didn’t move it.",
+      ask: "Same game, earlier on. Find my move.",
+      hint: "The knight on b5 is under attack. Leave it there.",
       solved: "Queen takes d4. Yes, really.",
-      note: "I left the knight on b5 and let my opponent take it.",
+      note: "The knight on b5 can be taken now.",
     },
     {
       ply: 19,
-      ask: "Two moves later. What did I play?",
+      ask: "Two moves later. Find my move.",
       hint: "It’s check, and it hits something in the corner too.",
       solved: "Queen to e4, check.",
       note: "The king is in check and the rook on a8 is under attack.",
     },
   ];
-  const HOW = "Pick a white piece, then the square it goes to.";
+  const HOW = "Pick a piece, then a square.";
   const FILES = "abcdefgh";
   const NAMES = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
   const LINES = {
@@ -155,7 +155,7 @@
       }
     }
     status.classList.toggle("solved", solved);
-    button.textContent = !solved ? "Give me a hint" : round < ROUNDS.length - 1 ? "Try another" : "Start again";
+    button.textContent = !solved ? "Hint" : round < ROUNDS.length - 1 ? "Try another" : "Start again";
   }
 
   function start(index) {
@@ -194,12 +194,13 @@
       if (id === selected) { selected = null; targets = []; }
       else select(id);
     } else if (selected && !targets.includes(id)) {
-      say("That move isn’t legal.", "The dots show where the piece can go.");
+      say("Not a legal move.", "The dots show where it can go.");
     } else if (selected && selected === answer.from && id === answer.to) {
       state = readFen(answer.fen);
       selected = null;
       targets = [];
       solved = true;
+      document.dispatchEvent(new Event("puzzle-solved"));
       say(ROUNDS[round].solved, ROUNDS[round].note);
       draw();
       slide(answer.from, answer.to);
@@ -207,7 +208,7 @@
     } else if (selected) {
       selected = null;
       targets = [];
-      say("Legal, but not the move I played.", "Try again. The hint button won’t judge you.");
+      say("Not that one.", "Try again, or take a hint.");
     }
     draw();
   }
