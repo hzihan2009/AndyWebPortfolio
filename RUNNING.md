@@ -15,7 +15,7 @@ Open http://127.0.0.1:8000/. Keep the terminal open and press Ctrl+C to stop. Th
 
 ## Content and images
 
-- `index.html`: hero, Lately values/date, and preview rows.
+- `index.html`: the whole homepage. Its styles are in `css/home.css`, its photos in `images/home/`, and its puzzle rounds at the top of `js/puzzle.js`.
 - `chess.html`: chess introduction, tournament highlights, player labels, and any future stories.
 - `music.html`: all listening, Piano, Tenor saxophone, and Art content.
 - `build.html`: project layout and readable HTML fallback content.

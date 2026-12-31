@@ -1,4 +1,10 @@
-/* Local fonts: DM Sans and Lora, licensed under the SIL Open Font License. */
+/* Local fonts, licensed under the SIL Open Font License. */
+@font-face {
+  font-family: "Gabarito";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../fonts/gabarito-latin-wght-normal.woff2") format("woff2");
+}
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
@@ -37,14 +43,14 @@
 
 /* ===== Original shared design ===== */
 :root {
-  --background: #faf8f3;
-  --text: #242726;
-  --muted: #626762;
-  --accent: #315c88;
-  --border: #dedcd5;
-  --note: #f4ebcb;
-  --serif: "Lora", Georgia, serif;
-  --sans: "DM Sans", sans-serif;
+  --background: #ffffff;
+  --text: #26201b;
+  --muted: #5c534b;
+  --accent: #7a4a2b;
+  --border: #ded5cb;
+  --note: #ecd9bd;
+  --serif: "Gabarito", "Trebuchet MS", sans-serif;
+  --sans: "Gabarito", "Trebuchet MS", sans-serif;
 }
 
 * {
@@ -92,9 +98,9 @@ dl {
 h1,
 h2 {
   font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
 h1 {
   font-size: clamp(52px, 6vw, 80px);
@@ -140,7 +146,7 @@ p + p {
   font-size: 29px;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.06em;
+  font-weight: 800;
 }
 .wordmark span {
   color: var(--accent);
@@ -192,7 +198,7 @@ nav a:hover {
 .photo {
   overflow: hidden;
   border-radius: 10px;
-  background: #eeece5;
+  background: #f4f1ed;
 }
 .photo img {
   display: block;
@@ -224,7 +230,7 @@ nav a:hover {
 }
 .portrait {
   aspect-ratio: 4/4.6;
-  background: #eceee7;
+  background: #f4f1ed;
   outline: 1px solid #d6d9cf;
   outline-offset: -12px;
 }
@@ -319,7 +325,7 @@ dd {
   padding: 18px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #f1eee5;
+  background: #f4f1ed;
   position: relative;
 }
 .board {
@@ -330,10 +336,10 @@ dd {
   border-radius: 2px;
 }
 .square {
-  background: #ece8dc;
+  background: #efdcc0;
 }
 .square.dark {
-  background: #a2ad9a;
+  background: #ab7a52;
 }
 .board-label {
   position: absolute;
@@ -366,7 +372,7 @@ dd {
 }
 .music-photo {
   aspect-ratio: 1.3;
-  background: #eae4da;
+  background: #f4f1ed;
   outline: 1px solid #d4cdc1;
   outline-offset: -14px;
 }
@@ -968,7 +974,7 @@ dd {
   display: none;
 }
 .last-move {
-  box-shadow: inset 0 0 0 3px #315c8880;
+  box-shadow: inset 0 0 0 3px #7a4a2b99;
 }
 .game-controls:not([hidden]) {
   display: grid;

@@ -21,16 +21,18 @@ Then visit http://127.0.0.1:8000/. Keep the terminal open; press Ctrl+C to stop.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home: introduction, Lately, area previews, contact |
+| `index.html` | Home: chess puzzle, about, projects, music and art, contact |
 | `chess.html` | Chess background, highlights, and interactive featured game |
 | `music.html` | Listening, Piano, Tenor saxophone, and Art |
 | `build.html` | MCC projects and SolveXchange |
-| `css/styles.css` | All visual styling, with section comments |
+| `css/home.css` | Homepage styling and the colour palette |
+| `css/styles.css` | Styling for the other three pages, using the same palette |
+| `js/puzzle.js` | Homepage "find my move" puzzle, with legal-move checking |
 | `js/chess.js` | Standalone chess replay controls and board rendering |
 | `data/chess-game.js` | Recorded game positions and initial move |
 | `data/featured-game.pgn` | Original supplied PGN with annotations |
 | `images/` | Photos, screenshots, favicon, and matching SVG chess pieces |
-| `fonts/` | Local DM Sans and Lora font files and licenses |
+| `fonts/` | Local Gabarito, DM Sans and Lora font files and licenses |
 
 ## Editing
 

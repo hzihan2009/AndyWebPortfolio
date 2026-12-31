@@ -1,126 +1,158 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andy Hong</title>
     <meta
       name="description"
-      content="A little corner of the internet for Andy's chess, music, and things he builds."
+      content="Andy Hong is a Grade 12 student, National Arbiter and developer who builds software for his chess club."
     />
-    <title>Andy — a little corner of the internet</title>
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/home.css" />
   </head>
   <body id="top">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="container header">
-      <a
-        class="wordmark"
-        href="index.html"
-        aria-label="Andy, homepage"
-        aria-current="page"
-        >Andy<span aria-hidden="true">.</span></a
-      >
-      <nav aria-label="Main navigation">
-        <a href="chess.html">Chess</a><a href="music.html">Music</a
-        ><a href="build.html">Things I build</a> <a href="#contact">Contact</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="wrap site-header">
+      <a class="name" href="#top">Andy Hong</a>
+      <nav aria-label="Main">
+        <a href="#me">Me</a>
+        <a href="#work">Things I build</a>
+        <a href="#off-the-board">Off the board</a>
+        <a href="#contact">Say hello</a>
       </nav>
     </header>
-    <main id="main" class="container">
-      <section class="hero" aria-labelledby="intro-title">
+
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="hello">
         <div class="hero-copy">
-          <p class="eyebrow">A little corner of the internet</p>
-          <h1 id="intro-title">Hi, I'm Andy<span class="accent">.</span></h1>
-          <p class="intro">
-            I&#39;m a Grade 12 student who likes building things, playing chess,
-            and having music somewhere in the background. This is a little
-            corner of the internet for the things I make, the things I&#39;m
-            into, and whatever I&#39;m curious about lately.
+          <h1 id="hello">Hi, I’m Andy.<br />Your move.</h1>
+          <p class="lead">
+            I’m a Grade 12 student, a National Arbiter, and the person who builds
+            software for my chess club. This board is from a real game of mine. I
+            was rated 1859. My opponent was 2111.
           </p>
-          <div class="hero-links">
-            <a href="chess.html">Chess <span aria-hidden="true">↗</span></a
-            ><a href="music.html">Music <span aria-hidden="true">↗</span></a
-            ><a href="build.html"
-              >Things I build <span aria-hidden="true">↗</span></a
-            >
+          <div class="prompt" id="puzzle-status" role="status">
+            <strong id="puzzle-title">White to play. Find my last move.</strong>
+            <span id="puzzle-text">Pick a white piece, then the square it goes to.</span>
+          </div>
+          <div class="actions">
+            <button class="button" id="puzzle-button" type="button" hidden>Give me a hint</button>
+            <a class="button button-solid" href="#work">Skip to my work</a>
           </div>
         </div>
-        <figure class="hero-figure">
-          <div class="photo portrait"><img src="images/AndyHome.jpg" alt="Andy outdoors" width="960" height="1280" fetchpriority="high" /></div>
-          <figcaption>A small space for the things I'm into.</figcaption>
-        </figure>
-      </section>
-      <section class="lately" aria-labelledby="lately-title">
-        <div class="strip-heading">
-          <h2 id="lately-title">Lately</h2>
-          <span>Updated October 2026</span>
+        <div class="board" id="puzzle-board" role="group" aria-label="Chess puzzle board. Use the arrow keys to move between squares.">
+          <noscript><p>The puzzle needs JavaScript. You can still <a href="chess.html">see the game here</a>.</p></noscript>
         </div>
-        <dl class="lately-grid">
-          <div>
-            <dt>Building</dt>
-            <dd>Improving the MCC Member App</dd>
-          </div>
-          <div>
-            <dt>Listening</dt>
-            <dd>The 1975 / All Time Low</dd>
-          </div>
-          <div>
-            <dt>Learning</dt>
-            <dd>Experimenting with front-end design and building this portfolio</dd>
-          </div>
-        </dl>
       </section>
-      <section class="section explore" aria-labelledby="explore-title">
-        <p class="eyebrow">A few places to explore</p>
-        <h2 id="explore-title">The things I'm into</h2>
-        <div class="explore-rows">
-          <a class="explore-row" href="chess.html">
-            <h3>Chess</h3>
-            <p>Competition, community, and a game I keep coming back to.</p>
-            <span aria-hidden="true">→</span> </a
-          ><a class="explore-row" href="music.html">
-            <h3>Music</h3>
-            <p>Piano, saxophone, and what’s in my headphones.</p>
-            <span aria-hidden="true">→</span> </a
-          ><a class="explore-row" href="build.html">
-            <h3>Things I build</h3>
+
+      <section class="about" id="me" aria-labelledby="me-title">
+        <img
+          src="images/home/andy.webp"
+          width="800"
+          height="960"
+          alt="Andy standing on a wooden bridge in the woods, arms crossed and smiling"
+        />
+        <div class="about-copy">
+          <h2 id="me-title">I like sharp positions and messy problems.</h2>
+          <p>
+            I’ve played competitive chess for about eight years, with top 10
+            finishes at the North American U16 and Pan-American School U17
+            championships. At 16 I became a National Arbiter, so now I also settle
+            the arguments.
+          </p>
+          <p>
+            As White I play the London System. Yes, I know. As Black I’m happiest in
+            an open Sicilian, where things go wrong quickly for everyone.
+          </p>
+          <p><a class="more" href="chess.html">Replay the whole game</a></p>
+        </div>
+      </section>
+
+      <section class="wrap band" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Things I build</h2>
+
+        <article class="feature">
+          <div class="feature-copy">
+            <h3>MCC member app</h3>
             <p>
-              Software that grew out of problems I noticed at my chess club,
-              plus my work with SolveXchange.
+              Check-in at Mississauga Chess Club meant a line at the door. I built
+              the foundation of an app that lets players check in before they
+              arrive, connected to a system the organizers run the night from.
             </p>
-            <span aria-hidden="true">→</span>
-          </a>
+            <p>
+              <strong>1000+ members</strong> in the community. About
+              <strong>70–80%</strong> of participants check in online.
+            </p>
+            <p>Flutter, Flask, Python</p>
+            <p><a class="more" href="build.html">See how it works</a></p>
+          </div>
+          <div class="phones">
+            <img src="images/home/mcc-check-in.webp" width="520" height="1004" loading="lazy" alt="Member app showing an upcoming tournament and online check-in" />
+            <img src="images/home/mcc-ratings.webp" width="520" height="1013" loading="lazy" alt="Member app showing Andy’s chess rating history" />
+          </div>
+        </article>
+
+        <div class="pair">
+          <article class="card card-dark">
+            <p class="figure"><strong>1 million+</strong> chess games analyzed</p>
+            <div>
+              <h3>What a ticking clock does to you</h3>
+              <p>
+                Independent research on how time pressure changes the decisions
+                players make, with recommendations for tournament time controls.
+              </p>
+            </div>
+          </article>
+          <article class="card card-image">
+            <img src="images/home/solvexchange.webp" width="1200" height="578" loading="lazy" alt="SolveXchange website homepage" />
+            <div>
+              <h3>SolveXchange</h3>
+              <p>
+                I’m Chief of IT Operations for a social-impact pitch competition. I
+                run and improve the website, and I’m building an app with a fellow
+                developer.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="tinted" id="off-the-board" aria-labelledby="off-title">
+        <div class="wrap band">
+          <h2 id="off-title">Off the board</h2>
+          <div class="trio">
+            <figure>
+              <img class="keep-left" src="images/home/piano.webp" width="1000" height="728" loading="lazy" alt="Andy playing a grand piano" />
+              <figcaption><strong>Piano, twelve years</strong> I finished RCM Level 10. These days I play to clear my head.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/home/fireworks.webp" width="900" height="1138" loading="lazy" alt="Andy’s painting of fireworks over a city and its reflection in water" />
+              <figcaption><strong>Painting</strong> Fireworks, a skyline, and a lot of blue.</figcaption>
+            </figure>
+            <figure>
+              <img src="images/home/saxophone.webp" width="900" height="900" loading="lazy" alt="A gold tenor saxophone on black velvet" />
+              <figcaption><strong>Tenor sax</strong> Three years of school concert band.</figcaption>
+            </figure>
+          </div>
+          <p class="after"><a class="more" href="music.html">More music and art</a></p>
         </div>
       </section>
     </main>
-    <footer>
-      <div class="container">
-        <section
-          id="contact"
-          class="contact section"
-          aria-labelledby="contact-title"
-        >
-          <div>
-            <p class="eyebrow">That's me, for now.</p>
-            <h2 id="contact-title">Say hello.</h2>
-            <p>
-              If you want to talk about chess, music, something you're building,
-              or anything interesting, feel free to reach out.
-            </p>
-          </div>
-          <div class="contact-links">
-            <a href="mailto:hzihan2009@gmail.com">hzihan2009@gmail.com</a>
-            <div>
-              <a href="https://www.linkedin.com/in/andy-hong-b78608400/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            </div>
-          </div>
-        </section>
-      </div>
-      <div class="container footer">
-        <a class="wordmark" href="index.html"
-          >Andy<span class="accent">.</span></a
-        ><a href="#top">Back to the top ↑</a>
+
+    <footer class="contact" id="contact">
+      <div class="wrap band">
+        <h2>Good game. Say hello?</h2>
+        <div class="actions">
+          <a class="button button-pale" href="mailto:hzihan2009@gmail.com">hzihan2009@gmail.com</a>
+          <a class="button button-white" href="https://www.linkedin.com/in/andy-hong-b78608400/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
     </footer>
+
+    <script src="data/chess-game.js"></script>
+    <script src="js/puzzle.js"></script>
   </body>
 </html>
