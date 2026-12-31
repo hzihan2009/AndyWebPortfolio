@@ -31,9 +31,11 @@
             <span class="sr-only">Andy Hong</span>
             <span class="letters" id="name-letters" aria-hidden="true"><span class="word"><i>A</i><i>n</i><i>d</i><i>y</i></span> <span class="word"><i>H</i><i>o</i><i>n</i><i>g</i></span></span>
           </h1>
+          <p class="tagline">I build apps and play chess.</p>
         </div>
         <div class="files" id="files">
-          <div class="tabs" role="tablist" aria-label="Chess files">
+          <div class="tabs" role="tablist" aria-label="My files">
+            <button type="button" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">Projects</button>
             <button type="button" role="tab" id="tab-puzzles" aria-controls="panel-puzzles" aria-selected="true">Puzzles</button>
             <button type="button" role="tab" id="tab-games" aria-controls="panel-games" aria-selected="false" tabindex="-1">My games</button>
             <button type="button" role="tab" id="tab-openings" aria-controls="panel-openings" aria-selected="false" tabindex="-1">Openings</button>
@@ -54,6 +56,28 @@
                 <div class="board" id="puzzle-board" role="group" aria-label="Chess puzzle board. Use the arrow keys to move between squares.">
                   <noscript><p>The puzzle needs JavaScript. You can still <a href="chess.html">see one of my games here</a>.</p></noscript>
                 </div>
+              </div>
+              <div class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+                <ul class="projects">
+                  <li>
+                    <a href="build.html">
+                      <img src="images/home/mcc-check-in.webp" width="520" height="1004" alt="" />
+                      <span><strong>MCC member app</strong> Tournament check-in for a chess community of 1000+ members.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#research">
+                      <span class="thumb">1M+</span>
+                      <span><strong>Time-pressure research</strong> What a ticking clock does to decisions, from 1 million+ games.</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#solvexchange">
+                      <img src="images/home/solvexchange.webp" width="1200" height="578" alt="" />
+                      <span><strong>SolveXchange</strong> Website and IT for a social-impact pitch competition.</span>
+                    </a>
+                  </li>
+                </ul>
               </div>
               <div class="panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" data-filter="Year"></div>
               <div class="panel" id="panel-openings" role="tabpanel" aria-labelledby="tab-openings" data-filter="Opening"></div>
@@ -125,7 +149,7 @@
         </article>
 
         <div class="pair">
-          <article class="card card-dark">
+          <article class="card card-dark" id="research">
             <p class="figure"><strong>1 million+</strong> chess games analyzed</p>
             <div>
               <h3>What a ticking clock does to you</h3>
@@ -135,7 +159,7 @@
               </p>
             </div>
           </article>
-          <article class="card card-image">
+          <article class="card card-image" id="solvexchange">
             <img src="images/home/solvexchange.webp" width="1200" height="578" loading="lazy" alt="SolveXchange website homepage" />
             <div>
               <h3>SolveXchange</h3>
