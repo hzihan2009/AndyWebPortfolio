@@ -151,6 +151,8 @@ nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
 .square.right::before, .square.wrong::before { content: ""; position: absolute; z-index: 1; top: 3%; right: 3%; width: 40%; height: 40%; background: center / contain no-repeat; }
 .square.right::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%233f7d4e' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 12.5l3.5 3.5L17 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .square.wrong::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23b23a2e' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.square.own { cursor: grab; touch-action: none; user-select: none; }
+.square.dragging { z-index: 3; cursor: grabbing; }
 @media (hover: hover) { .square.own:hover img { transform: translateY(-3px); } }
 
 .about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); background: var(--tint); }
@@ -160,6 +162,24 @@ nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
 .about p { max-width: 34em; font-size: 20px; }
 .more { font-weight: 700; color: var(--walnut); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .more:hover { color: var(--ink); }
+
+.arbiter { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 32px 5vw; align-items: start; padding-bottom: 0; }
+.arbiter[hidden] { display: none; }
+.arbiter h2 { font-size: clamp(34px, 4.2vw, 60px); }
+.arbiter h2 + p { margin-top: 18px; max-width: 24em; font-size: 20px; color: var(--muted); }
+.case { min-height: 400px; padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: var(--tint); }
+.case-count { font-weight: 700; color: var(--walnut); }
+.case h3 { margin-top: 6px; font-size: 26px; line-height: 1.25; text-wrap: pretty; }
+.choices { display: grid; gap: 10px; margin-top: 20px; }
+.choices button { min-height: 52px; padding: 10px 52px 10px 18px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 600 18px/1.3 "Gabarito", "Trebuchet MS", sans-serif; text-align: left; cursor: pointer; }
+.choices button:hover { border-color: var(--walnut); }
+.choices [aria-disabled] { cursor: default; }
+.choices [aria-disabled]:hover { border-color: var(--line); }
+.choices .right, .choices .right:hover { border-color: #3f7d4e; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%233f7d4e'/%3E%3Cpath d='M7 12.5l3.5 3.5L17 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 26px; }
+.choices .wrong, .choices .wrong:hover { border-color: #b23a2e; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23b23a2e'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 26px; }
+.ruling:not(:empty) { margin-top: 18px; }
+.ruling span { display: block; margin-top: 4px; font-size: 16px; color: var(--muted); }
+.case .button { margin-top: 18px; }
 
 #work > h2, #off-the-board h2 { margin-bottom: clamp(28px, 3.4vw, 48px); }
 .feature { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); border-radius: 28px; overflow: hidden; background: var(--tint); }
@@ -200,7 +220,7 @@ nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
   .files { width: 100%; max-width: 700px; margin-inline: auto; }
 }
 @media (max-width: 860px) {
-  .about, .feature, .pair { grid-template-columns: minmax(0, 1fr); }
+  .about, .arbiter, .feature, .pair { grid-template-columns: minmax(0, 1fr); }
   .board, .board.viewer-board { max-width: 600px; border-width: 6px; }
   .about > img { max-height: 520px; }
 }

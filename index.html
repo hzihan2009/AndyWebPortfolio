@@ -44,7 +44,7 @@
                 <div class="puzzle-head">
                   <div class="prompt" id="puzzle-status" role="status">
                     <strong id="puzzle-title">White to play. Find my move.</strong>
-                    <span id="puzzle-text">Pick a piece, then a square.</span>
+                    <span id="puzzle-text">Drag or tap a piece to move it.</span>
                   </div>
                   <div class="puzzle-buttons">
                     <button class="button" id="puzzle-game" type="button" hidden>See the game</button>
@@ -83,6 +83,20 @@
             an open Sicilian, where things go wrong quickly for everyone.
           </p>
           <p><a class="more" href="chess.html">Replay the whole game</a></p>
+        </div>
+      </section>
+
+      <section class="wrap band arbiter" id="arbiter" aria-labelledby="arbiter-title" hidden>
+        <div>
+          <h2 id="arbiter-title">You’re the arbiter.</h2>
+          <p>When players disagree, someone has to know the rules. Make the call.</p>
+        </div>
+        <div class="case" id="arbiter-case">
+          <p class="case-count" id="arbiter-count"></p>
+          <h3 id="arbiter-text"></h3>
+          <div class="choices" id="arbiter-choices"></div>
+          <p class="ruling" id="arbiter-ruling" role="status"></p>
+          <button class="button button-solid" id="arbiter-next" type="button" hidden>Next case</button>
         </div>
       </section>
 
@@ -171,5 +185,6 @@
     <script src="data/games.js"></script>
     <script src="js/files.js"></script>
     <script src="js/puzzle.js"></script>
+    <script src="js/arbiter.js"></script>
   </body>
 </html>

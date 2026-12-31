@@ -30,6 +30,7 @@ Then visit http://127.0.0.1:8000/. Keep the terminal open; press Ctrl+C to stop.
 | `js/name.js` | The knight that hops along the big name on the homepage |
 | `js/files.js` | Homepage file folders: tabs, game lists and game viewer |
 | `js/puzzle.js` | Homepage "find my move" puzzle, with legal-move checking |
+| `js/arbiter.js` | Homepage "You're the arbiter" quiz and its cases |
 | `js/chess.js` | Standalone chess replay controls and board rendering |
 | `data/games.js` | The games in the homepage file folders |
 | `data/chess-game.js` | Recorded game positions for the replay on `chess.html` |

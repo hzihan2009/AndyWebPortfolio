@@ -91,7 +91,7 @@
       note: "The king is in check and the rook on a8 is under attack.",
     },
   ];
-  const HOW = "Pick a piece, then a square.";
+  const HOW = "Drag or tap a piece to move it.";
   const FILES = "abcdefgh";
   const NAMES = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
   const LINES = {
@@ -176,7 +176,9 @@
   let round = 0, state, answer, selected, targets, solved, focus;
   let badge = null; // { at, kind }: the checkmark or cross on the piece that just moved
   let busy = false; // true while a piece is moving
+  let drag = null; // the piece being dragged: { from, x, y, moved }
   const GLIDE = 450;
+  const DROP = 120;
   const HOLD = 900;
   const squares = {};
 
@@ -186,7 +188,11 @@
       const el = document.createElement("button");
       el.type = "button";
       el.dataset.square = id;
-      el.addEventListener("click", () => pick(id));
+      el.addEventListener("click", () => {
+        if (drag && drag.moved) return; // the end of a drag, already handled
+        pick(id);
+      });
+      el.addEventListener("pointerdown", (event) => grab(event, id));
       squares[id] = el;
     }
   }
@@ -245,22 +251,23 @@
 
   // Shows the board as `next`, with the piece gliding from one square to the other.
   // It also glides when the visitor asks for less motion: the move itself is what the puzzle is about.
-  async function glide(from, to, next) {
+  async function glide(from, to, next, duration = GLIDE) {
     const img = squares[from].firstElementChild;
-    const a = squares[from].getBoundingClientRect();
-    const b = squares[to].getBoundingClientRect();
+    const a = img.getBoundingClientRect(); // where the piece is now, which may be mid-drag
+    img.style.transform = "";
     squares[to].replaceChildren(img);
+    const b = img.getBoundingClientRect();
     state = next;
     draw();
     if (!img.animate) return;
     squares[to].style.zIndex = 2;
     img.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }],
-      { duration: GLIDE, easing: "ease-in-out" });
-    await wait(GLIDE);
+      { duration, easing: "ease-in-out" });
+    await wait(duration);
     squares[to].style.zIndex = "";
   }
 
-  async function play(from, to) {
+  async function play(from, to, duration) {
     const right = from === answer.from && to === answer.to;
     const before = state;
     const moved = { ...state, pieces: { ...state.pieces, [to]: state.pieces[from] } };
@@ -268,7 +275,7 @@
     busy = true;
     selected = null;
     targets = [];
-    await glide(from, to, moved);
+    await glide(from, to, moved, duration);
     badge = { at: to, kind: right ? "right" : "wrong" };
     if (right) {
       solved = true;
@@ -301,6 +308,45 @@
     }
     draw();
   }
+
+  // Dragging. A press that barely moves stays a click, so tapping works as before.
+  function grab(event, id) {
+    drag = null;
+    if (busy || solved || event.button || !event.isPrimary || !mine(state.pieces[id])) return;
+    drag = { from: id, x: event.clientX, y: event.clientY, moved: false, pointer: event.pointerId };
+    squares[id].setPointerCapture(event.pointerId);
+  }
+  board.addEventListener("pointermove", (event) => {
+    if (!drag || drag.done || event.pointerId !== drag.pointer) return;
+    const x = event.clientX - drag.x;
+    const y = event.clientY - drag.y;
+    if (!drag.moved) {
+      if (Math.hypot(x, y) < 6) return;
+      drag.moved = true;
+      focus = drag.from;
+      select(drag.from);
+      draw();
+      squares[drag.from].classList.add("dragging");
+    }
+    squares[drag.from].firstElementChild.style.transform = `translate(${x}px, ${y}px) scale(1.12)`;
+  });
+  async function drop(event) {
+    if (!drag || drag.done || event.pointerId !== drag.pointer) return;
+    drag.done = true;
+    if (!drag.moved) return;
+    const { from } = drag;
+    const to = event.type === "pointerup" && Object.keys(squares).find((id) => {
+      const box = squares[id].getBoundingClientRect();
+      return event.clientX >= box.left && event.clientX < box.right && event.clientY >= box.top && event.clientY < box.bottom;
+    });
+    if (to && targets.includes(to)) return play(from, to, DROP);
+    if (to && to !== from) say("Not a legal move.", "The dots show where it can go.");
+    busy = true;
+    await glide(from, from, state, DROP * 2);
+    busy = false;
+  }
+  board.addEventListener("pointerup", drop);
+  board.addEventListener("pointercancel", drop);
 
   button.addEventListener("click", () => {
     if (busy) return;
