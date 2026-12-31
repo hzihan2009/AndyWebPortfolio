@@ -219,14 +219,25 @@
     return { open, choose, groups };
   }
 
+  // "4 wins, 3 draws, 2 losses"
+  const tally = (group) => [["won", "win", "wins"], ["draw", "draw", "draws"], ["lost", "loss", "losses"]]
+    .map(([result, one, many]) => [group.filter((game) => game.result === result).length, one, many])
+    .filter(([count]) => count)
+    .map(([count, one, many]) => `${count} ${count === 1 ? one : many}`)
+    .join(", ");
+
   const years = [...new Set(games.map((game) => game.year))];
   const byYear = library(document.getElementById("panel-games"),
-    years.map((year) => ({ name: String(year), games: games.filter((game) => game.year === year) })));
+    years.map((year) => {
+      const group = games.filter((game) => game.year === year);
+      return { name: String(year), note: tally(group), games: group };
+    }));
   library(document.getElementById("panel-openings"), [
     { id: "london", name: "London", note: "As White I play the London System. Yes, I know." },
     { id: "sicilian", name: "Sicilian", note: "As Black I’m happiest here, where things go wrong quickly for everyone." },
-    { id: "english", name: "English" },
     { id: "queens-gambit", name: "Queen’s Gambit" },
+    { id: "nimzo", name: "Nimzo-Indian" },
+    { id: "other", name: "Other" },
   ].map((group) => ({ ...group, games: games.filter((game) => game.opening === group.id) })));
 
   // "See the game" on a solved puzzle
