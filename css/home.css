@@ -55,7 +55,7 @@ nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
 .word { display: block; }
 .word i { display: inline-block; font-style: normal; transition: color 0.25s; }
 .word i.on { color: var(--walnut); }
-.knight { position: absolute; left: 0; top: 0; width: 0.32em; height: 0.32em; pointer-events: none; transition: transform 0.38s ease-in-out; }
+.knight { position: absolute; left: 0; top: 0; width: 0.32em; height: 0.32em; pointer-events: none; }
 .knight img { width: 100%; height: 100%; }
 .prompt { margin-top: 30px; min-height: 66px; font-size: 20px; color: var(--muted); }
 .prompt strong { display: block; font-size: 26px; line-height: 1.25; color: var(--ink); }
@@ -86,6 +86,9 @@ nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
 .square:focus-visible { outline: 4px solid var(--dark); outline-offset: -4px; z-index: 1; }
 .square.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(59, 42, 32, 0.45); }
 .square.target.taken::after { width: 86%; height: 86%; background: none; border: 4px solid rgba(59, 42, 32, 0.55); }
+.square.right::before, .square.wrong::before { content: ""; position: absolute; z-index: 1; top: 3%; right: 3%; width: 40%; height: 40%; background: center / contain no-repeat; }
+.square.right::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%233f7d4e' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7 12.5l3.5 3.5L17 9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.square.wrong::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23b23a2e' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 @media (hover: hover) { .square.own:hover img { transform: translateY(-3px); } }
 
 .about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); background: var(--tint); }

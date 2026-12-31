@@ -115,6 +115,10 @@
   }
 
   let round = 0, state, answer, selected, targets, solved, focus;
+  let badge = null; // { at, kind }: the checkmark or cross on the piece that just moved
+  let busy = false; // true while a piece is moving
+  const GLIDE = 450;
+  const HOLD = 900;
   const squares = {};
 
   for (let rank = 8; rank >= 1; rank--) {
@@ -140,7 +144,7 @@
       const marked = id === selected || (solved && (id === answer.from || id === answer.to));
       const target = targets.includes(id);
       el.className = ["square", (FILES.indexOf(id[0]) + Number(id[1])) % 2 && "dark", marked && "marked",
-        target && "target", target && piece && "taken", piece && isWhite(piece) && !solved && "own"].filter(Boolean).join(" ");
+        target && "target", target && piece && "taken", badge && badge.at === id && badge.kind, piece && isWhite(piece) && !solved && "own"].filter(Boolean).join(" ");
       el.tabIndex = id === focus ? 0 : -1;
       el.setAttribute("aria-label", id + (piece ? `, ${isWhite(piece) ? "white" : "black"} ${NAMES[piece.toLowerCase()]}` : ", empty") +
         (id === selected ? ", selected" : target ? ", possible move" : ""));
@@ -166,6 +170,7 @@
     selected = null;
     targets = [];
     solved = false;
+    badge = null;
     focus = focus || answer.from;
     say(ask, HOW);
     draw();
@@ -176,44 +181,69 @@
     targets = legalMoves(state, id);
   }
 
-  function slide(from, to) {
-    const img = squares[to].firstElementChild;
-    if (!img || !img.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+  // Shows the board as `next`, with the piece gliding from one square to the other.
+  // It also glides when the visitor asks for less motion: the move itself is what the puzzle is about.
+  async function glide(from, to, next) {
+    const img = squares[from].firstElementChild;
     const a = squares[from].getBoundingClientRect();
     const b = squares[to].getBoundingClientRect();
+    squares[to].replaceChildren(img);
+    state = next;
+    draw();
+    if (!img.animate) return;
     squares[to].style.zIndex = 2;
     img.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }],
-      { duration: 260, easing: "ease-out" }).onfinish = () => { squares[to].style.zIndex = ""; };
+      { duration: GLIDE, easing: "ease-in-out" });
+    await wait(GLIDE);
+    squares[to].style.zIndex = "";
+  }
+
+  async function play(from, to) {
+    const right = from === answer.from && to === answer.to;
+    const before = state;
+    const moved = { ...state, pieces: { ...state.pieces, [to]: state.pieces[from] } };
+    delete moved.pieces[from];
+    busy = true;
+    selected = null;
+    targets = [];
+    await glide(from, to, right ? readFen(answer.fen) : moved);
+    badge = { at: to, kind: right ? "right" : "wrong" };
+    if (right) {
+      solved = true;
+      document.dispatchEvent(new Event("puzzle-solved"));
+      say(ROUNDS[round].solved, ROUNDS[round].note);
+      draw();
+    } else {
+      say("Not that one.", "Try again, or take a hint.");
+      draw();
+      await wait(HOLD);
+      badge = null;
+      await glide(to, from, before);
+    }
+    busy = false;
   }
 
   function pick(id) {
+    if (busy) return;
     focus = id;
     if (solved) return draw();
     const piece = state.pieces[id];
     if (piece && isWhite(piece)) {
       if (id === selected) { selected = null; targets = []; }
       else select(id);
-    } else if (selected && !targets.includes(id)) {
-      say("Not a legal move.", "The dots show where it can go.");
-    } else if (selected && selected === answer.from && id === answer.to) {
-      state = readFen(answer.fen);
-      selected = null;
-      targets = [];
-      solved = true;
-      document.dispatchEvent(new Event("puzzle-solved"));
-      say(ROUNDS[round].solved, ROUNDS[round].note);
-      draw();
-      slide(answer.from, answer.to);
+    } else if (selected && targets.includes(id)) {
+      play(selected, id);
       return;
     } else if (selected) {
-      selected = null;
-      targets = [];
-      say("Not that one.", "Try again, or take a hint.");
+      say("Not a legal move.", "The dots show where it can go.");
     }
     draw();
   }
 
   button.addEventListener("click", () => {
+    if (busy) return;
     if (solved) return start((round + 1) % ROUNDS.length);
     select(answer.from);
     say(`Look at the ${NAMES[state.pieces[answer.from].toLowerCase()]}.`, ROUNDS[round].hint);

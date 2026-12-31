@@ -34,16 +34,20 @@
 
   function hop(to) {
     if (to === at) return;
+    const before = knight.getBoundingClientRect();
     at = to;
     place();
-    if (still.matches || !image.animate) return;
+    if (!image.animate) return;
+    const after = knight.getBoundingClientRect();
+    const target = knight.style.transform;
+    knight.animate([{ transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) ${target}` }, { transform: target }],
+      { duration: 380, easing: "ease-in-out" });
     image.animate([{ transform: "none" }, { transform: "translateY(-55%) rotate(-8deg)" }, { transform: "none" }],
       { duration: 380, easing: "ease-in-out" });
   }
 
   function run(path, gap) {
     stop();
-    if (still.matches) return hop(path[path.length - 1]);
     timers = path.map((to, i) => setTimeout(() => hop(to), i * gap));
   }
   function stop() {
@@ -58,16 +62,11 @@
   });
   document.addEventListener("puzzle-solved", () => run([0, 1, 2, 3, 4, 5, 6, 7, 0], 400));
 
-  const settle = () => {
-    knight.style.transition = "none";
-    place();
-    knight.getBoundingClientRect();
-    knight.style.transition = "";
-  };
   document.fonts.ready.then(() => {
     box.append(knight);
-    settle();
-    new ResizeObserver(settle).observe(box);
+    place();
+    new ResizeObserver(place).observe(box);
+    // With "reduce motion" on, the knight moves only after the visitor does something.
     if (!still.matches) timers = [setTimeout(() => hop(3), 900)];
   });
 })();
