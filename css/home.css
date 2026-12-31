@@ -52,7 +52,7 @@ nav a { padding: 10px 0; font-weight: 500; text-decoration: none; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: 40px 5vw; padding-block: 16px 72px; }
 .lead { margin-top: 26px; max-width: 30em; font-size: 21px; color: var(--muted); }
-.prompt { margin-top: 28px; max-width: 500px; min-height: 98px; padding: 20px 24px; border-radius: 16px; background: var(--tint); transition: background-color 0.2s; }
+.prompt { margin-top: 28px; max-width: 500px; min-height: 125px; padding: 20px 24px; border-radius: 16px; background: var(--tint); transition: background-color 0.2s; }
 .prompt strong { display: block; font-size: 22px; line-height: 1.25; }
 .prompt span { display: block; margin-top: 6px; }
 .prompt.solved { background: var(--mark); }

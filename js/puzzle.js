@@ -15,7 +15,7 @@
       ask: "White to play. Find my last move.",
       hint: "One square attacks the rook and the knight together.",
       solved: "Queen to f7. You found it.",
-      note: "That was move 26, the last one of the game. I won 1–0.",
+      note: "That was move 26, the last one of the game. I won.",
     },
     {
       ply: 15,
